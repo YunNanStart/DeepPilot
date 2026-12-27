@@ -1,0 +1,4696 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fastlane.local/protocol/fastlane-protocol.v1.json",
+  "title": "FastLane Protocol v1",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/session_create"
+    },
+    {
+      "$ref": "#/$defs/session_created"
+    },
+    {
+      "$ref": "#/$defs/fl_ping"
+    },
+    {
+      "$ref": "#/$defs/fl_pong"
+    },
+    {
+      "$ref": "#/$defs/fl_error"
+    },
+    {
+      "$ref": "#/$defs/fl_view_define"
+    },
+    {
+      "$ref": "#/$defs/fl_view_remove"
+    },
+    {
+      "$ref": "#/$defs/fl_view_ack"
+    },
+    {
+      "$ref": "#/$defs/media_frame_meta"
+    },
+    {
+      "$ref": "#/$defs/ax_query"
+    },
+    {
+      "$ref": "#/$defs/ax_elements"
+    },
+    {
+      "$ref": "#/$defs/client_state"
+    },
+    {
+      "$ref": "#/$defs/fl_task_submit"
+    },
+    {
+      "$ref": "#/$defs/fl_task_accepted"
+    },
+    {
+      "$ref": "#/$defs/fl_task_control"
+    },
+    {
+      "$ref": "#/$defs/task_updated"
+    },
+    {
+      "$ref": "#/$defs/fl_lease_request"
+    },
+    {
+      "$ref": "#/$defs/fl_lease_reply"
+    },
+    {
+      "$ref": "#/$defs/fl_lease_close"
+    },
+    {
+      "$ref": "#/$defs/fl_lease_closed"
+    },
+    {
+      "$ref": "#/$defs/fl_confirm_begin"
+    },
+    {
+      "$ref": "#/$defs/fl_confirm_ready"
+    },
+    {
+      "$ref": "#/$defs/confirm_request"
+    },
+    {
+      "$ref": "#/$defs/confirm_reply"
+    },
+    {
+      "$ref": "#/$defs/confirm_withdraw"
+    },
+    {
+      "$ref": "#/$defs/computer_safety_started"
+    },
+    {
+      "$ref": "#/$defs/computer_safety_finished"
+    },
+    {
+      "$ref": "#/$defs/computer_commands"
+    },
+    {
+      "$ref": "#/$defs/computer_input_cancel"
+    },
+    {
+      "$ref": "#/$defs/computer_command_results"
+    },
+    {
+      "$ref": "#/$defs/computer_input_nack"
+    },
+    {
+      "$ref": "#/$defs/say"
+    },
+    {
+      "$ref": "#/$defs/say_partial"
+    },
+    {
+      "$ref": "#/$defs/fl_mic_level"
+    },
+    {
+      "$ref": "#/$defs/ink_draw"
+    },
+    {
+      "$ref": "#/$defs/draw_event"
+    },
+    {
+      "$ref": "#/$defs/clock_report"
+    },
+    {
+      "$ref": "#/$defs/fl_ptt_start"
+    },
+    {
+      "$ref": "#/$defs/fl_ptt_end"
+    }
+  ],
+  "$defs": {
+    "session_create": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "session.create"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "v_proto": {
+              "const": 1
+            },
+            "client_kind": {
+              "const": "winlive"
+            },
+            "role": {
+              "type": "string",
+              "enum": [
+                "app",
+                "local-client",
+                "worker"
+              ]
+            },
+            "modes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "dry-run",
+                  "background",
+                  "drive",
+                  "guide"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 4
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "dry-run",
+                "background",
+                "drive",
+                "guide"
+              ]
+            },
+            "drive_consent": {
+              "type": "boolean"
+            },
+            "capabilities": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              }
+            },
+            "views": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "view_key": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "screen",
+                      "window"
+                    ]
+                  },
+                  "pid": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "pid_start": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "hwnd": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "display_id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "label": {
+                    "type": "string",
+                    "maxLength": 120
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "view_key",
+                  "kind"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 32
+            },
+            "consent": {
+              "type": "object",
+              "properties": {
+                "accepted": {
+                  "type": "boolean"
+                },
+                "screen_to": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "minItems": 0,
+                  "maxItems": 16
+                },
+                "audio_to": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "minItems": 0,
+                  "maxItems": 16
+                },
+                "text_to": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "minItems": 0,
+                  "maxItems": 16
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "accepted",
+                "screen_to",
+                "audio_to",
+                "text_to"
+              ]
+            },
+            "worker_name": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "sim_target_id": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "owner_nonce": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "owner_proof": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "v_proto",
+            "client_kind",
+            "role",
+            "modes",
+            "mode",
+            "drive_consent",
+            "capabilities",
+            "views",
+            "consent"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "session_created": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "session.created"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "session_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "target_id": {
+              "type": "string",
+              "maxLength": 80,
+              "minLength": 1
+            },
+            "role": {
+              "type": "string",
+              "maxLength": 32,
+              "minLength": 1
+            },
+            "owner": {
+              "type": "boolean"
+            },
+            "accepted_views": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "rejected_views": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "view_key": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "error": {
+                    "type": "string",
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "view_key",
+                  "error"
+                ]
+              }
+            },
+            "features": {
+              "type": "object",
+              "properties": {
+                "local_asr": {
+                  "type": "boolean"
+                },
+                "trusted_confirm": {
+                  "type": "boolean"
+                },
+                "concurrent_tasks": {
+                  "type": "boolean"
+                },
+                "ptt": {
+                  "type": "boolean"
+                },
+                "race": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "local_asr",
+                "trusted_confirm",
+                "concurrent_tasks",
+                "ptt",
+                "race"
+              ]
+            },
+            "limits": {
+              "type": "object",
+              "properties": {
+                "max_concurrent_vlm": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "max_batch_steps": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16
+                },
+                "max_type_chunk": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "max_active_tasks": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 64
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "max_concurrent_vlm",
+                "max_batch_steps",
+                "max_type_chunk",
+                "max_active_tasks"
+              ]
+            },
+            "owner_proof": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "session_id",
+            "target_id",
+            "role",
+            "owner",
+            "accepted_views",
+            "rejected_views",
+            "features",
+            "limits"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "fl_ping": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "fl.ping"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "nonce": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "sent_t": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "nonce",
+            "sent_t"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "fl_pong": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "fl.pong"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "nonce": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "sent_t": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "nonce",
+            "sent_t"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "fl_error": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "fl.error"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "message": {
+              "type": "string",
+              "maxLength": 512,
+              "minLength": 1
+            },
+            "fatal": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "fl_view_define": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "fl.view.define"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "view": {
+              "type": "object",
+              "properties": {
+                "view_key": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "screen",
+                    "window"
+                  ]
+                },
+                "pid": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "pid_start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "hwnd": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "display_id": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "view_key",
+                "kind"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "view"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "fl_view_remove": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "fl.view.remove"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "view_key": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "view_key"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "fl_view_ack": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "fl.view.ack"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "view_key": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "accepted": {
+              "type": "boolean"
+            },
+            "error": {
+              "type": "string",
+              "maxLength": 256
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "view_key",
+            "accepted"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "media_frame_meta": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "media.frame.meta"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "view_key": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "ts": {
+              "type": "number",
+              "minimum": 1e-06
+            },
+            "frame": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "origin": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "scale": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "display_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "topology_rev": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "hold_generation": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "masked_rects": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                ],
+                "items": false,
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "minItems": 0,
+              "maxItems": 64
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "view_key",
+            "seq",
+            "ts",
+            "frame",
+            "origin",
+            "scale",
+            "display_id",
+            "topology_rev",
+            "hold_generation"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "ax_query": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "ax.query"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "query_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "view_key": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "budget_ms": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 1500
+            },
+            "purpose": {
+              "type": "string",
+              "enum": [
+                "table",
+                "element_lookup"
+              ]
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "windows_only": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "query_id",
+            "view_key",
+            "budget_ms",
+            "purpose"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "ax_elements": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "ax.elements"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "view_key": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "query_id": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "table": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "frame_seq": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "frame": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "elements": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "n": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "role": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "minLength": 1
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "label": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "placeholder": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "id": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "dialog": {
+                    "type": "string",
+                    "maxLength": 512
+                  },
+                  "x": {
+                    "type": "integer",
+                    "minimum": -100000,
+                    "maximum": 100000
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": -100000,
+                    "maximum": 100000
+                  },
+                  "w": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000
+                  },
+                  "h": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "role",
+                  "x",
+                  "y",
+                  "w",
+                  "h"
+                ]
+              },
+              "minItems": 0,
+              "maxItems": 300
+            },
+            "offscreen": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "n": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "role": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "minLength": 1
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "label": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "placeholder": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "id": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "dialog": {
+                    "type": "string",
+                    "maxLength": 512
+                  },
+                  "x": {
+                    "type": "integer",
+                    "minimum": -100000,
+                    "maximum": 100000
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": -100000,
+                    "maximum": 100000
+                  },
+                  "w": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000
+                  },
+                  "h": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "role",
+                  "x",
+                  "y",
+                  "w",
+                  "h"
+                ]
+              },
+              "minItems": 0,
+              "maxItems": 300
+            },
+            "truncated": {
+              "type": "boolean"
+            },
+            "unchanged": {
+              "type": "boolean"
+            },
+            "ok": {
+              "type": "boolean"
+            },
+            "error": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "fl_meta": {
+              "type": "object",
+              "properties": {
+                "topology_rev": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "procs": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "el_proc": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "el_act": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "invoke",
+                        "toggle",
+                        "select",
+                        "expand",
+                        "default_action",
+                        "set_value",
+                        "focus"
+                      ]
+                    }
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "topology_rev",
+                "procs",
+                "el_proc",
+                "el_act"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "view_key",
+            "table",
+            "frame_seq",
+            "frame",
+            "elements"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "client_state": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "client.state"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "held": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 32
+              },
+              "minItems": 0,
+              "maxItems": 64
+            },
+            "held_unknown": {
+              "type": "boolean"
+            },
+            "user_held": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 32
+              },
+              "minItems": 0,
+              "maxItems": 64
+            },
+            "agent_held": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 32
+              },
+              "minItems": 0,
+              "maxItems": 64
+            },
+            "cursor": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "x",
+                "y"
+              ]
+            },
+            "ax_focus": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "role": {
+                      "type": "string",
+                      "maxLength": 64
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "context": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "after_cmd": {
+                      "type": "string",
+                      "maxLength": 24
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "role",
+                    "title"
+                  ]
+                }
+              ]
+            },
+            "user_input_seq": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "last_user_input_t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "foreground": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "hwnd": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "pid": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "pid_start": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "exe": {
+                      "type": "string",
+                      "maxLength": 120
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "hwnd",
+                    "pid",
+                    "pid_start"
+                  ]
+                }
+              ]
+            },
+            "window_title": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "frames_held": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "hold_generation": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "il_blocked": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "held",
+            "user_input_seq",
+            "last_user_input_t",
+            "hold_generation"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "fl_task_submit": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "fl.task.submit"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "request_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 20000,
+              "minLength": 1
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "dry-run",
+                "background",
+                "drive",
+                "guide"
+              ]
+            },
+            "view_key": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "lock_view": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "request_id",
+            "text"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "fl_task_accepted": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "fl.task.accepted"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "request_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "task_ids": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 1,
+              "maxItems": 20
+            },
+            "merged_into_existing": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "request_id",
+            "task_ids",
+            "merged_into_existing"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "fl_task_control": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "fl.task.control"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "task",
+                "foreground",
+                "all"
+              ]
+            },
+            "op": {
+              "type": "string",
+              "enum": [
+                "pause",
+                "resume",
+                "cancel"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 256
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "task_id",
+            "scope",
+            "op"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "task_updated": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "task.updated"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "target_id": {
+              "type": "string",
+              "maxLength": 80,
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "queued",
+                "planning",
+                "executing",
+                "waiting_screen",
+                "waiting_user",
+                "paused",
+                "done",
+                "cancelled",
+                "failed"
+              ]
+            },
+            "pause_kind": {
+              "type": "string",
+              "enum": [
+                "user_takeover",
+                "pause",
+                "escape",
+                "confirm_unavailable"
+              ]
+            },
+            "progress_text": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "counts": {
+              "type": "object",
+              "properties": {
+                "done": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "skipped": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "failed": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "done",
+                "skipped",
+                "failed"
+              ]
+            },
+            "resource_label": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "task_id",
+            "target_id",
+            "title",
+            "state",
+            "progress_text",
+            "counts",
+            "resource_label"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "fl_lease_request": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "fl.lease.request"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "req_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "view_key": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "timeout_ms": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 1800
+            },
+            "task_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "req_id",
+            "view_key",
+            "timeout_ms",
+            "task_id",
+            "epoch",
+            "revision"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "fl_lease_reply": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "fl.lease.reply"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "req_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "granted": {
+              "type": "boolean"
+            },
+            "lease_id": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "hard_deadline_t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "req_id",
+            "granted",
+            "lease_id",
+            "hard_deadline_t",
+            "reason"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "fl_lease_close": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "fl.lease.close"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "lease_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "lease_id",
+            "reason"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "fl_lease_closed": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "fl.lease.closed"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "lease_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "lease_id",
+            "reason"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "fl_confirm_begin": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "fl.confirm.begin"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "confirm_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "task_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "cmd_sha256": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "timeout_s": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 120
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "confirm_id",
+            "task_id",
+            "epoch",
+            "revision",
+            "cmd_sha256",
+            "timeout_s"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "fl_confirm_ready": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "fl.confirm.ready"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "confirm_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "registered": {
+              "type": "boolean"
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "confirm_id",
+            "registered",
+            "reason"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "confirm_request": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "confirm.request"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "confirm_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "cmd_id": {
+              "type": "string",
+              "maxLength": 24,
+              "minLength": 1
+            },
+            "task_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "view_key": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "channel": {
+              "type": "string",
+              "enum": [
+                "foreground",
+                "uia",
+                "window_msg"
+              ]
+            },
+            "element_table": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "element_n": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cmd_line": {
+              "type": "string",
+              "maxLength": 512,
+              "minLength": 1
+            },
+            "target_label": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1
+            },
+            "summary": {
+              "type": "string",
+              "maxLength": 600,
+              "minLength": 1
+            },
+            "payload_sha256": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "risk_reason": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "countdown_s": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 60
+            },
+            "context_jpeg_b64": {
+              "type": "string",
+              "maxLength": 2000000
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "confirm_id",
+            "cmd_id",
+            "task_id",
+            "epoch",
+            "revision",
+            "view_key",
+            "channel",
+            "element_table",
+            "element_n",
+            "cmd_line",
+            "target_label",
+            "summary",
+            "payload_sha256",
+            "risk_reason",
+            "countdown_s"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "confirm_reply": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "confirm.reply"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "confirm_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "approved": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "confirm_id",
+            "approved"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "confirm_withdraw": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "confirm.withdraw"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "confirm_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "confirm_id",
+            "reason"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "computer_safety_started": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "computer.safety.started"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "cmd_id": {
+              "type": "string",
+              "maxLength": 24,
+              "minLength": 1
+            },
+            "task_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "view_key": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "target": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "display": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "x",
+                "y",
+                "display"
+              ]
+            },
+            "frame_seq": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "cmd_id",
+            "task_id",
+            "view_key",
+            "frame_seq"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "computer_safety_finished": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "computer.safety.finished"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "cmd_id": {
+              "type": "string",
+              "maxLength": 24,
+              "minLength": 1
+            },
+            "task_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "view_key": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "allow",
+                "confirm",
+                "block"
+              ]
+            },
+            "risk": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 512
+            },
+            "withdrawn": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "cmd_id"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "computer_commands": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "computer.commands"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "cmds": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "cmd_id": {
+                    "type": "string",
+                    "maxLength": 24,
+                    "minLength": 1
+                  },
+                  "op_id": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "minLength": 1
+                  },
+                  "task_id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "epoch": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "lease_id": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "confirm_id": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "channel": {
+                    "type": "string",
+                    "enum": [
+                      "foreground",
+                      "uia",
+                      "window_msg"
+                    ]
+                  },
+                  "line": {
+                    "type": "string",
+                    "maxLength": 512,
+                    "minLength": 1
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "dry-run",
+                      "background",
+                      "drive"
+                    ]
+                  },
+                  "view_key": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "frame_seq": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "captured_after_t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "target": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      },
+                      "display": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "x",
+                      "y",
+                      "display"
+                    ]
+                  },
+                  "element": {
+                    "type": "object",
+                    "properties": {
+                      "table": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "minLength": 1
+                      },
+                      "n": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "table",
+                      "n"
+                    ]
+                  },
+                  "pid": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1
+                  },
+                  "pid_start": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "ax_only": {
+                    "type": "boolean"
+                  },
+                  "overwrite": {
+                    "type": "boolean"
+                  },
+                  "confirmed": {
+                    "type": "boolean"
+                  },
+                  "payload_sha256": {
+                    "type": "string",
+                    "pattern": "^([0-9a-f]{64})?$",
+                    "maxLength": 64
+                  },
+                  "timeout_ms": {
+                    "type": "integer",
+                    "minimum": 100,
+                    "maximum": 1800
+                  },
+                  "settle_hint": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "fast",
+                      "normal",
+                      "patient"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "cmd_id",
+                  "op_id",
+                  "task_id",
+                  "epoch",
+                  "revision",
+                  "lease_id",
+                  "confirm_id",
+                  "channel",
+                  "line",
+                  "mode",
+                  "view_key",
+                  "frame_seq",
+                  "captured_after_t",
+                  "pid",
+                  "pid_start",
+                  "ax_only",
+                  "confirmed",
+                  "payload_sha256",
+                  "timeout_ms",
+                  "settle_hint"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "cmds"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "computer_input_cancel": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "computer.input.cancel"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "cancel_scope": {
+              "type": "string",
+              "enum": [
+                "task",
+                "cmd"
+              ]
+            },
+            "task_id": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cmd_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 24,
+                "minLength": 1
+              },
+              "minItems": 0,
+              "maxItems": 256
+            },
+            "min_valid_epoch": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "min_valid_revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "confirm_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              "minItems": 0,
+              "maxItems": 64
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "cancel_scope",
+            "min_valid_epoch"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "computer_command_results": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "computer.command.results"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "results": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "cmd_id": {
+                    "type": "string",
+                    "maxLength": 24,
+                    "minLength": 1
+                  },
+                  "op_id": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "minLength": 1
+                  },
+                  "task_id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "ok": {
+                    "type": "boolean"
+                  },
+                  "at": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "outcome": {
+                    "type": "string",
+                    "enum": [
+                      "executed",
+                      "already_satisfied",
+                      "not_dispatched",
+                      "partial",
+                      "uncertain"
+                    ]
+                  },
+                  "typed_chars": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "release_confirmed": {
+                    "type": "boolean"
+                  },
+                  "verified": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "no",
+                      "unknown"
+                    ]
+                  },
+                  "error": {
+                    "type": "string",
+                    "maxLength": 512
+                  },
+                  "observed": {
+                    "type": "object",
+                    "properties": {
+                      "via": {
+                        "type": "string",
+                        "maxLength": 64
+                      },
+                      "button_may_be_down": {
+                        "type": "boolean"
+                      },
+                      "typed_text_len": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "reason": {
+                        "type": "string",
+                        "maxLength": 200
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": []
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "cmd_id",
+                  "op_id",
+                  "task_id",
+                  "ok",
+                  "at",
+                  "outcome",
+                  "typed_chars",
+                  "release_confirmed",
+                  "verified"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 16
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "results"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "computer_input_nack": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "computer.input.nack"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "scope": {
+              "type": "string",
+              "enum": [
+                "user-input",
+                "escape",
+                "permission"
+              ]
+            },
+            "cmd_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 24,
+                "minLength": 1
+              },
+              "minItems": 0,
+              "maxItems": 256
+            },
+            "released": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 32
+              },
+              "minItems": 0,
+              "maxItems": 64
+            },
+            "namespace": {
+              "type": "string",
+              "enum": [
+                "foreground",
+                "uia",
+                "all"
+              ]
+            },
+            "user_input_seq": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "scope",
+            "cmd_ids",
+            "released",
+            "user_input_seq"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "say": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "say"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "maxLength": 600,
+              "minLength": 1
+            },
+            "task_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "withdrawn": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "text"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "say_partial": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "say.partial"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "maxLength": 600
+            },
+            "task_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "withdrawn": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "text"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "fl_mic_level": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "fl.mic.level"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "level"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "ink_draw": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "ink.draw"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "shape": {
+              "type": "string",
+              "maxLength": 32,
+              "minLength": 1
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "w": {
+                  "type": "number"
+                },
+                "h": {
+                  "type": "number"
+                },
+                "x2": {
+                  "type": "number"
+                },
+                "y2": {
+                  "type": "number"
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "pts": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "minItems": 2,
+                  "maxItems": 64
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 0.5
+                },
+                "scene_id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "anchor": {
+                  "type": "string",
+                  "maxLength": 16
+                },
+                "tag": {
+                  "type": "string",
+                  "maxLength": 48
+                },
+                "track_table": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                "track_n": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "enabled": {
+                  "type": "boolean"
+                },
+                "ops": {
+                  "type": "array",
+                  "maxItems": 80,
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": []
+            },
+            "color": {
+              "type": "string",
+              "maxLength": 32
+            },
+            "ttl_ms": {
+              "type": "integer",
+              "minimum": 50,
+              "maximum": 10000
+            },
+            "task_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "view_key": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "shape",
+            "params"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "draw_event": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "draw.event"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "task_id": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "clock_report": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "clock.report"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "cmd_id": {
+              "type": "string",
+              "maxLength": 24,
+              "minLength": 1
+            },
+            "obs": {
+              "type": "number"
+            },
+            "disp": {
+              "type": "number"
+            },
+            "app": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "cmd_id"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "fl_ptt_start": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "fl.ptt.start"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "utterance_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "utterance_id"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "fl_ptt_end": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "fl.ptt.end"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ts": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "utterance_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "utterance_id"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "type",
+        "id",
+        "session",
+        "ts",
+        "data"
+      ]
+    },
+    "WireFastCommand": {
+      "type": "object",
+      "properties": {
+        "cmd_id": {
+          "type": "string",
+          "maxLength": 24,
+          "minLength": 1
+        },
+        "op_id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "task_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lease_id": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "confirm_id": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "foreground",
+            "uia",
+            "window_msg"
+          ]
+        },
+        "line": {
+          "type": "string",
+          "maxLength": 512,
+          "minLength": 1
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "dry-run",
+            "background",
+            "drive"
+          ]
+        },
+        "view_key": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "frame_seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "captured_after_t": {
+          "type": "number",
+          "minimum": 0
+        },
+        "target": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "display": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y",
+            "display"
+          ]
+        },
+        "element": {
+          "type": "object",
+          "properties": {
+            "table": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "table",
+            "n"
+          ]
+        },
+        "pid": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "pid_start": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "ax_only": {
+          "type": "boolean"
+        },
+        "overwrite": {
+          "type": "boolean"
+        },
+        "confirmed": {
+          "type": "boolean"
+        },
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^([0-9a-f]{64})?$",
+          "maxLength": 64
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 1800
+        },
+        "settle_hint": {
+          "type": "string",
+          "enum": [
+            "none",
+            "fast",
+            "normal",
+            "patient"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "cmd_id",
+        "op_id",
+        "task_id",
+        "epoch",
+        "revision",
+        "lease_id",
+        "confirm_id",
+        "channel",
+        "line",
+        "mode",
+        "view_key",
+        "frame_seq",
+        "captured_after_t",
+        "pid",
+        "pid_start",
+        "ax_only",
+        "confirmed",
+        "payload_sha256",
+        "timeout_ms",
+        "settle_hint"
+      ]
+    },
+    "FastCommandResult": {
+      "type": "object",
+      "properties": {
+        "cmd_id": {
+          "type": "string",
+          "maxLength": 24,
+          "minLength": 1
+        },
+        "op_id": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "task_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "at": {
+          "type": "number",
+          "minimum": 0
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "executed",
+            "already_satisfied",
+            "not_dispatched",
+            "partial",
+            "uncertain"
+          ]
+        },
+        "typed_chars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "release_confirmed": {
+          "type": "boolean"
+        },
+        "verified": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "error": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "observed": {
+          "type": "object",
+          "properties": {
+            "via": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "button_may_be_down": {
+              "type": "boolean"
+            },
+            "typed_text_len": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "cmd_id",
+        "op_id",
+        "task_id",
+        "ok",
+        "at",
+        "outcome",
+        "typed_chars",
+        "release_confirmed",
+        "verified"
+      ]
+    },
+    "ViewDecl": {
+      "type": "object",
+      "properties": {
+        "view_key": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "screen",
+            "window"
+          ]
+        },
+        "pid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pid_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hwnd": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "display_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 120
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "view_key",
+        "kind"
+      ]
+    },
+    "AxElement": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "placeholder": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "dialog": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "x": {
+          "type": "integer",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "y": {
+          "type": "integer",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    }
+  },
+  "examples": [
+    {
+      "v": 1,
+      "type": "session.create",
+      "id": "e_00000000000000000000000000000001",
+      "session": null,
+      "ts": 101.0,
+      "data": {
+        "v_proto": 1,
+        "client_kind": "winlive",
+        "role": "local-client",
+        "modes": [
+          "dry-run",
+          "drive",
+          "background"
+        ],
+        "mode": "dry-run",
+        "drive_consent": false,
+        "capabilities": [
+          "fastlane.v1",
+          "ax.query",
+          "trusted_confirm"
+        ],
+        "views": [
+          {
+            "view_key": 0,
+            "kind": "screen",
+            "display_id": 1,
+            "label": "主屏幕"
+          }
+        ],
+        "consent": {
+          "accepted": true,
+          "screen_to": [
+            "local-relay"
+          ],
+          "audio_to": [
+            "local-brain"
+          ],
+          "text_to": [
+            "local-relay"
+          ]
+        }
+      }
+    },
+    {
+      "v": 1,
+      "type": "session.created",
+      "id": "e_00000000000000000000000000000002",
+      "session": "s_example1",
+      "ts": 102.0,
+      "data": {
+        "session_id": "s_example1",
+        "target_id": "local",
+        "role": "local-client",
+        "owner": false,
+        "accepted_views": [
+          0
+        ],
+        "rejected_views": [],
+        "features": {
+          "local_asr": true,
+          "trusted_confirm": true,
+          "concurrent_tasks": true,
+          "ptt": true,
+          "race": true
+        },
+        "limits": {
+          "max_concurrent_vlm": 6,
+          "max_batch_steps": 8,
+          "max_type_chunk": 100,
+          "max_active_tasks": 8
+        }
+      }
+    },
+    {
+      "v": 1,
+      "type": "fl.ping",
+      "id": "e_00000000000000000000000000000003",
+      "session": "s_example1",
+      "ts": 103.0,
+      "data": {
+        "nonce": "ok",
+        "sent_t": 0.5
+      }
+    },
+    {
+      "v": 1,
+      "type": "fl.pong",
+      "id": "e_00000000000000000000000000000004",
+      "session": "s_example1",
+      "ts": 104.0,
+      "data": {
+        "nonce": "ok",
+        "sent_t": 0.5
+      }
+    },
+    {
+      "v": 1,
+      "type": "fl.error",
+      "id": "e_00000000000000000000000000000005",
+      "session": "s_example1",
+      "ts": 105.0,
+      "data": {
+        "code": "ok",
+        "message": "ok"
+      }
+    },
+    {
+      "v": 1,
+      "type": "fl.view.define",
+      "id": "e_00000000000000000000000000000006",
+      "session": "s_example1",
+      "ts": 106.0,
+      "data": {
+        "view": {
+          "view_key": 0,
+          "kind": "screen"
+        }
+      }
+    },
+    {
+      "v": 1,
+      "type": "fl.view.remove",
+      "id": "e_00000000000000000000000000000007",
+      "session": "s_example1",
+      "ts": 107.0,
+      "data": {
+        "view_key": 1
+      }
+    },
+    {
+      "v": 1,
+      "type": "fl.view.ack",
+      "id": "e_00000000000000000000000000000008",
+      "session": "s_example1",
+      "ts": 108.0,
+      "data": {
+        "view_key": 0,
+        "accepted": true
+      }
+    },
+    {
+      "v": 1,
+      "type": "media.frame.meta",
+      "id": "e_00000000000000000000000000000009",
+      "session": "s_example1",
+      "ts": 109.0,
+      "data": {
+        "view_key": 0,
+        "seq": 42,
+        "ts": 123.456,
+        "frame": [
+          1280,
+          720
+        ],
+        "origin": [
+          0,
+          0
+        ],
+        "scale": [
+          1.5,
+          1.5
+        ],
+        "display_id": 1,
+        "topology_rev": 1,
+        "hold_generation": 0
+      }
+    },
+    {
+      "v": 1,
+      "type": "ax.query",
+      "id": "e_0000000000000000000000000000000a",
+      "session": "s_example1",
+      "ts": 110.0,
+      "data": {
+        "query_id": "ok",
+        "view_key": 0,
+        "budget_ms": 100,
+        "purpose": "table"
+      }
+    },
+    {
+      "v": 1,
+      "type": "ax.elements",
+      "id": "e_0000000000000000000000000000000b",
+      "session": "s_example1",
+      "ts": 111.0,
+      "data": {
+        "view_key": 0,
+        "table": "t_42",
+        "frame_seq": 42,
+        "frame": [
+          1280,
+          720
+        ],
+        "elements": [
+          {
+            "n": 1,
+            "role": "button",
+            "title": "确定",
+            "x": 100,
+            "y": 200,
+            "w": 80,
+            "h": 30
+          }
+        ],
+        "offscreen": [],
+        "fl_meta": {
+          "topology_rev": 1,
+          "procs": {
+            "1234": 132000000000000000
+          },
+          "el_proc": {
+            "1": 1234
+          },
+          "el_act": {
+            "1": [
+              "invoke"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "v": 1,
+      "type": "client.state",
+      "id": "e_0000000000000000000000000000000c",
+      "session": "s_example1",
+      "ts": 112.0,
+      "data": {
+        "held": [],
+        "user_held": [],
+        "agent_held": [],
+        "cursor": {
+          "x": 100,
+          "y": 200
+        },
+        "ax_focus": null,
+        "user_input_seq": 5,
+        "last_user_input_t": 120.0,
+        "foreground": {
+          "hwnd": 12345,
+          "pid": 1234,
+          "pid_start": 132000000000000000,
+          "exe": "notepad.exe"
+        },
+        "hold_generation": 0
+      }
+    },
+    {
+      "v": 1,
+      "type": "fl.task.submit",
+      "id": "e_0000000000000000000000000000000d",
+      "session": "s_example1",
+      "ts": 113.0,
+      "data": {
+        "request_id": "ok",
+        "text": "ok"
+      }
+    },
+    {
+      "v": 1,
+      "type": "fl.task.accepted",
+      "id": "e_0000000000000000000000000000000e",
+      "session": "s_example1",
+      "ts": 114.0,
+      "data": {
+        "request_id": "ok",
+        "task_ids": [
+          1
+        ],
+        "merged_into_existing": true
+      }
+    },
+    {
+      "v": 1,
+      "type": "fl.task.control",
+      "id": "e_0000000000000000000000000000000f",
+      "session": "s_example1",
+      "ts": 115.0,
+      "data": {
+        "task_id": 0,
+        "scope": "task",
+        "op": "pause"
+      }
+    },
+    {
+      "v": 1,
+      "type": "task.updated",
+      "id": "e_00000000000000000000000000000010",
+      "session": "s_example1",
+      "ts": 116.0,
+      "data": {
+        "task_id": 1,
+        "target_id": "ok",
+        "title": "ok",
+        "state": "queued",
+        "progress_text": "ok",
+        "counts": {
+          "done": 0,
+          "skipped": 0,
+          "failed": 0
+        },
+        "resource_label": "ok"
+      }
+    },
+    {
+      "v": 1,
+      "type": "fl.lease.request",
+      "id": "e_00000000000000000000000000000011",
+      "session": "s_example1",
+      "ts": 117.0,
+      "data": {
+        "req_id": "ok",
+        "view_key": 0,
+        "timeout_ms": 100,
+        "task_id": 1,
+        "epoch": 1,
+        "revision": 1
+      }
+    },
+    {
+      "v": 1,
+      "type": "fl.lease.reply",
+      "id": "e_00000000000000000000000000000012",
+      "session": "s_example1",
+      "ts": 118.0,
+      "data": {
+        "req_id": "ok",
+        "granted": true,
+        "lease_id": "ok",
+        "hard_deadline_t": 0.5,
+        "reason": "ok"
+      }
+    },
+    {
+      "v": 1,
+      "type": "fl.lease.close",
+      "id": "e_00000000000000000000000000000013",
+      "session": "s_example1",
+      "ts": 119.0,
+      "data": {
+        "lease_id": "ok",
+        "reason": "ok"
+      }
+    },
+    {
+      "v": 1,
+      "type": "fl.lease.closed",
+      "id": "e_00000000000000000000000000000014",
+      "session": "s_example1",
+      "ts": 120.0,
+      "data": {
+        "lease_id": "ok",
+        "reason": "ok"
+      }
+    },
+    {
+      "v": 1,
+      "type": "fl.confirm.begin",
+      "id": "e_00000000000000000000000000000015",
+      "session": "s_example1",
+      "ts": 121.0,
+      "data": {
+        "confirm_id": "ok",
+        "task_id": 1,
+        "epoch": 1,
+        "revision": 1,
+        "cmd_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "timeout_s": 5
+      }
+    },
+    {
+      "v": 1,
+      "type": "fl.confirm.ready",
+      "id": "e_00000000000000000000000000000016",
+      "session": "s_example1",
+      "ts": 122.0,
+      "data": {
+        "confirm_id": "ok",
+        "registered": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "v": 1,
+      "type": "confirm.request",
+      "id": "e_00000000000000000000000000000017",
+      "session": "s_example1",
+      "ts": 123.0,
+      "data": {
+        "confirm_id": "ffffffffffffffffffffffffffffffff",
+        "cmd_id": "c_000000000012",
+        "task_id": 12,
+        "epoch": 2,
+        "revision": 3,
+        "view_key": 0,
+        "channel": "foreground",
+        "element_table": "t_42",
+        "element_n": 3,
+        "cmd_line": "type #3 \"你好\"",
+        "target_label": "本机",
+        "summary": "输入文本到字段 #3",
+        "payload_sha256": "db0f9a8a72b9708cbe14c517dfaa53d33b7f28fa9ed98378acea1d786468c01d",
+        "risk_reason": "always asks",
+        "countdown_s": 30
+      }
+    },
+    {
+      "v": 1,
+      "type": "confirm.reply",
+      "id": "e_00000000000000000000000000000018",
+      "session": "s_example1",
+      "ts": 124.0,
+      "data": {
+        "confirm_id": "ok",
+        "approved": true
+      }
+    },
+    {
+      "v": 1,
+      "type": "confirm.withdraw",
+      "id": "e_00000000000000000000000000000019",
+      "session": "s_example1",
+      "ts": 125.0,
+      "data": {
+        "confirm_id": "ok",
+        "reason": "ok"
+      }
+    },
+    {
+      "v": 1,
+      "type": "computer.safety.started",
+      "id": "e_0000000000000000000000000000001a",
+      "session": "s_example1",
+      "ts": 126.0,
+      "data": {
+        "cmd_id": "ok",
+        "task_id": 1,
+        "view_key": 0,
+        "frame_seq": 0
+      }
+    },
+    {
+      "v": 1,
+      "type": "computer.safety.finished",
+      "id": "e_0000000000000000000000000000001b",
+      "session": "s_example1",
+      "ts": 127.0,
+      "data": {
+        "cmd_id": "ok"
+      }
+    },
+    {
+      "v": 1,
+      "type": "computer.commands",
+      "id": "e_0000000000000000000000000000001c",
+      "session": "s_example1",
+      "ts": 128.0,
+      "data": {
+        "cmds": [
+          {
+            "cmd_id": "c_000000000012",
+            "op_id": "op_bbbbbbbbbbbbbbbbbbbbbbbb",
+            "task_id": 12,
+            "epoch": 2,
+            "revision": 3,
+            "lease_id": "L_1",
+            "confirm_id": "ffffffffffffffffffffffffffffffff",
+            "channel": "foreground",
+            "line": "type #3 \"你好\"",
+            "mode": "drive",
+            "view_key": 0,
+            "frame_seq": 42,
+            "captured_after_t": 123.4,
+            "element": {
+              "table": "t_42",
+              "n": 3
+            },
+            "pid": 1234,
+            "pid_start": 132000000000000000,
+            "ax_only": false,
+            "confirmed": true,
+            "payload_sha256": "db0f9a8a72b9708cbe14c517dfaa53d33b7f28fa9ed98378acea1d786468c01d",
+            "timeout_ms": 1000,
+            "settle_hint": "fast"
+          }
+        ]
+      }
+    },
+    {
+      "v": 1,
+      "type": "computer.input.cancel",
+      "id": "e_0000000000000000000000000000001d",
+      "session": "s_example1",
+      "ts": 129.0,
+      "data": {
+        "cancel_scope": "task",
+        "task_id": 12,
+        "cmd_ids": [],
+        "min_valid_epoch": 3,
+        "min_valid_revision": 2,
+        "confirm_ids": []
+      }
+    },
+    {
+      "v": 1,
+      "type": "computer.command.results",
+      "id": "e_0000000000000000000000000000001e",
+      "session": "s_example1",
+      "ts": 130.0,
+      "data": {
+        "results": [
+          {
+            "cmd_id": "ok",
+            "op_id": "ok",
+            "task_id": 1,
+            "ok": true,
+            "at": 0.5,
+            "outcome": "executed",
+            "typed_chars": 0,
+            "release_confirmed": true,
+            "verified": "yes"
+          }
+        ]
+      }
+    },
+    {
+      "v": 1,
+      "type": "computer.input.nack",
+      "id": "e_0000000000000000000000000000001f",
+      "session": "s_example1",
+      "ts": 131.0,
+      "data": {
+        "scope": "user-input",
+        "cmd_ids": [],
+        "released": [],
+        "user_input_seq": 0
+      }
+    },
+    {
+      "v": 1,
+      "type": "say",
+      "id": "e_00000000000000000000000000000020",
+      "session": "s_example1",
+      "ts": 132.0,
+      "data": {
+        "text": "ok"
+      }
+    },
+    {
+      "v": 1,
+      "type": "say.partial",
+      "id": "e_00000000000000000000000000000021",
+      "session": "s_example1",
+      "ts": 133.0,
+      "data": {
+        "text": "ok"
+      }
+    },
+    {
+      "v": 1,
+      "type": "fl.mic.level",
+      "id": "e_00000000000000000000000000000022",
+      "session": "s_example1",
+      "ts": 134.0,
+      "data": {
+        "level": 0
+      }
+    },
+    {
+      "v": 1,
+      "type": "ink.draw",
+      "id": "e_00000000000000000000000000000023",
+      "session": "s_example1",
+      "ts": 135.0,
+      "data": {
+        "shape": "ok",
+        "params": {}
+      }
+    },
+    {
+      "v": 1,
+      "type": "draw.event",
+      "id": "e_00000000000000000000000000000024",
+      "session": "s_example1",
+      "ts": 136.0,
+      "data": {
+        "kind": "ok"
+      }
+    },
+    {
+      "v": 1,
+      "type": "clock.report",
+      "id": "e_00000000000000000000000000000025",
+      "session": "s_example1",
+      "ts": 137.0,
+      "data": {
+        "cmd_id": "ok"
+      }
+    },
+    {
+      "v": 1,
+      "type": "fl.ptt.start",
+      "id": "e_00000000000000000000000000000026",
+      "session": "s_example1",
+      "ts": 138.0,
+      "data": {
+        "utterance_id": "ok"
+      }
+    },
+    {
+      "v": 1,
+      "type": "fl.ptt.end",
+      "id": "e_00000000000000000000000000000027",
+      "session": "s_example1",
+      "ts": 139.0,
+      "data": {
+        "utterance_id": "ok"
+      }
+    }
+  ]
+}

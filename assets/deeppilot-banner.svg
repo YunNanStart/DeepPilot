@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" fill="none">
+  <rect width="960" height="240" rx="24" fill="#0B1220"/>
+  <circle cx="820" cy="60" r="140" fill="#0EA5E9" fill-opacity="0.08"/>
+  <circle cx="880" cy="180" r="90" fill="#38BDF8" fill-opacity="0.10"/>
+  <!-- Soundwave bars -->
+  <g fill="#38BDF8">
+    <rect x="86" y="104" width="8" height="32" rx="4"/>
+    <rect x="104" y="88" width="8" height="64" rx="4"/>
+    <rect x="122" y="68" width="8" height="104" rx="4" fill="#7DD3FC"/>
+    <rect x="140" y="94" width="8" height="52" rx="4"/>
+    <rect x="158" y="80" width="8" height="80" rx="4"/>
+  </g>
+  <!-- Cursor pointer motif -->
+  <path d="M192 66 L192 146 L212 127 L232 166 L246 159 L226 120 L252 120 Z" fill="#F8FAFC" stroke="#0B1220" stroke-width="5" stroke-linejoin="round"/>
+  <text x="286" y="122" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="56" font-weight="700" fill="#F8FAFC" letter-spacing="1">DeepPilot</text>
+  <text x="288" y="172" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="500" fill="#7DD3FC" letter-spacing="1">借用 DeepSeek 模型能力 · 开口说话即操控电脑</text>
+  <g font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">
+    <rect x="726" y="186" width="84" height="28" rx="14" fill="#0EA5E9" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <text x="741" y="205" fill="#7DD3FC">DeepSeek</text>
+    <rect x="820" y="186" width="66" height="28" rx="14" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-opacity="0.4"/>
+    <text x="835" y="205" fill="#BAE6FD">MIT 开源</text>
+  </g>
+</svg>
